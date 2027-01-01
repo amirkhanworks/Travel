@@ -10,7 +10,6 @@ const abroad=D.cities.filter(c=>c.k===1&&c.c!=='IN').length,countries=new Set(D.
 /* text */
 $('stats').innerHTML=[['Cities abroad',abroad],['Countries<span class="s1">, with India</span>',countries],['Trips',D.trips_n],['Flights',D.flights],['<span class="s1">Kilometres, 2024–2026</span><span class="s2">km, 2024–26</span>',nf.format(Math.round(D.km/1000)*1000)]].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('');
 const when=t=>{const m=[...new Set(t.m)];return m.length===1?MN[m[0]-1]:MN[m[0]-1]+'–'+MN[m[m.length-1]-1]};
-const MF='January February March April May June July August September October November December'.split(' ');
 const by=t=>{const l=[...new Set(t.l.map(l=>l[2]))].filter(m=>m!=='unknown').flatMap(m=>m==='road'?['car','bus']:[MD[m][0].toLowerCase()]);return l.length>1?l.slice(0,-1).join(', ')+' and '+l[l.length-1]:l[0]||''};
 const meta=t=>{const a=t.k>1?t.k+' visits':t.n>0?t.n+(t.n>1?' nights':' night'):t.n===0?'Day trip':'',b=by(t);return a?b?a+', by '+b:a:b?'By '+b:'Transport not recorded'};
 const small=()=>innerWidth<=900;
@@ -24,9 +23,6 @@ function chip(t,p,f){const b=document.createElement('button');b.className='chip'
 $('board').onclick=e=>{const b=e.target.closest('.trip');if(!b)return;stop();+b.dataset.i===S.t?clear():pick(+b.dataset.i)};
 const key=(m,w)=>`<svg viewBox="0 0 26 10" aria-hidden="true"><path d="${m==='flight'?'M1 9Q13-3 25 9':'M1 5H25'}" fill="none" style="stroke:${MD[m][1]}" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="${MD[m][2].join(' ')}"/></svg>${MD[m][0]}`;
 $('leg').innerHTML=['flight','train','coach','car'].map(m=>`<li>${key(m)}</li>`).join('');
-const PK=[['Zagreb, Milan, Zürich and Paris','Four countries in six nights','I flew to Zagreb, then took coaches all the way home, sleeping on some of them.'],['Sofia and Varna','Two Bulgarian cities in one night','I took the night train from Sofia to Varna on the Black Sea, then flew home the next evening.'],['Munnar, Thekkady and Kochi','Across Kerala by road','I flew down, drove through the hills, then took the train back up the coast to Mumbai.']];
-$('picks').innerHTML=PK.map(p=>{const i=D.trips.findIndex(t=>t.t===p[0]),t=D.trips[i];return`<div class="pick"><h3>${p[1]}</h3><p>${p[2]} ${MF[t.m[0]-1]} ${t.y}.</p><button data-i="${i}">Show this trip on the map</button></div>`}).join('');
-$('picks').onclick=e=>{const b=e.target.closest('button');if(!b)return;stop();if(S.y){S.y=0;years();board()}pick(+b.dataset.i);small()?$('mapcol').scrollIntoView({behavior:calm?'auto':'smooth',block:'start'}):scrollTo({top:0,behavior:calm?'auto':'smooth'})};
 /* tables and chart */
 {const M={};D.cities.filter(c=>c.k===1).forEach(c=>(M[c.c]=M[c.c]||[]).push(c));const R=Object.entries(M).sort((a,b)=>b[1].length-a[1].length||CC[a[0]].localeCompare(CC[b[0]]));
  $('csub').textContent=`${D.cities.filter(c=>c.k===1).length} cities in ${countries} countries, ${abroad} of them outside India.`;

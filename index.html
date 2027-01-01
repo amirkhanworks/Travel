@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=9a26f4bb">
+<link rel="stylesheet" href="assets/style.css?v=da90366c">
 </head>
 <body>
 <main>
@@ -47,17 +47,12 @@
     <div class="list">
       <div class="years" id="years" role="group" aria-label="Filter by year"></div>
       <div id="board"></div>
-      <a class="more" href="#more">Routes, cities and distances</a>
+      <a class="more" href="#more">Cities and distances</a>
     </div>
   </section>
  </div>
 
-  <section class="wrap" id="more">
-    <h2>Three routes worth opening</h2>
-    <div class="picks" id="picks"></div>
-  </section>
-
-  <section class="wrap two">
+  <section class="wrap two" id="more">
     <div>
       <h2>Cities by country</h2>
       <p class="sub" id="csub"></p>
@@ -65,25 +60,16 @@
     </div>
     <div>
       <h2>Distance each year</h2>
-      <p class="sub">Kilometres. 2021 to 2023 are Google’s yearly totals, which don’t split by transport. The 2021 total misses my Delhi flights.</p>
+      <p class="sub">Kilometres. No transport split before 2024, and 2021 misses my Delhi flights.</p>
       <div id="dist"></div>
       <details><summary>Show as a table</summary><div class="scroll" tabindex="0" role="region" aria-label="Distance table"><table id="dtable" aria-label="Distance each year by transport"></table></div></details>
     </div>
   </section>
 
-  <section class="wrap how">
-    <h2>How I made this</h2>
-    <ul>
-      <li>From January 2024, distances come from Google Maps Timeline on my phone, topped up with tickets for the gaps. Before that, trips come from bookings, Google’s summary emails and memory.</li>
-      <li>Distances are rounded. Flights and gaps are straight lines, and Google guesses the type of transport, so treat the split as approximate.</li>
-      <li>“Cities” means places I stopped in, not places I passed through. Eastbourne is the one town on that list. Smaller stops are on the map but not in the count.</li>
-      <li>The map shows city centres and months only. Exact dates and places are left out on purpose.</li>
-    </ul>
-    <p class="sub">Map outlines from Natural Earth. Typeface: Overpass. No trackers and no outside requests.</p>
-  </section>
+  <p class="wrap src">Source: Google Maps Timeline, travel bookings and memory. Distances are approximate.</p>
 </main>
 <script src="assets/world.js?v=cc5cb192"></script>
 <script src="assets/data.js?v=2d05fb48"></script>
-<script src="assets/app.js?v=a5667162"></script>
+<script src="assets/app.js?v=12db50a8"></script>
 </body>
 </html>
