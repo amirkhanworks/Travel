@@ -33,7 +33,7 @@ Add an entry to `trips` in `assets/data.js`, and add any new city to `cities`:
 {"y": 2026, "m": [8], "t": "Lonavala", "k": 1, "n": 0, "km": 140, "l": [["Mumbai", "Lonavala", "car"]]}
 ```
 
-`y` year, `m` months, `t` title, `k` number of visits, `n` nights (-1 if not known), `km` rounded distance, `l` legs as from, to and transport (`flight`, `train`, `coach`, `car` or `road` for car and bus). The headline trip, flight and distance totals (`trips_n`, `flights`, `km`) are separate values in the same file.
+`y` year, `m` months, `t` title, `k` number of visits, `n` nights (-1 if not known), `km` rounded distance, `l` legs as from, to and transport (`flight`, `train`, `coach`, `car` or `road` for car and bus). After any change to a file in `assets`, change its `?v=` value in `index.html` so browsers load the new version. The headline trip, flight and distance totals (`trips_n`, `flights`, `km`) are separate values in the same file.
 
 ## Privacy
 
