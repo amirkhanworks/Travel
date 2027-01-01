@@ -77,7 +77,7 @@ function clear(){S.t=-1;mark();home()}
 let busy=false;
 function pick(i,f){S.t=i;area(-1);mark();cap();prog=calm?1:0;busy=true;fit=()=>view(pts(i),54);ease(fit(),700,()=>{if(calm){busy=false;paint();f&&f();return}const t0=performance.now(),ms=Math.min(1500,420*LG[i].length+250),k=()=>{if(S.t!==i)return;prog=Math.min(1,(performance.now()-t0)/ms);paint();if(prog<1)an=requestAnimationFrame(k);else{busy=false;f&&f()}};k()})}
 /* play */
-let to=0;const label=(a,b)=>{$('play').textContent=S.play?a?small()?'Stop':`Stop (${a} of ${b})`:'Stop':small()?'Play':'Play every trip'};
+let to=0;const label=(a,b)=>{$('play').textContent=S.play?a?innerWidth<=1100?'Stop':`Stop (${a} of ${b})`:'Stop':innerWidth<=1100?'Play':'Play every trip'};
 function stop(){S.play=false;clearTimeout(to);label()}
 function next(l,j){if(!S.play)return;if(j>=l.length){stop();clear();return}label(j+1,l.length);pick(l[j],()=>{to=setTimeout(()=>next(l,j+1),calm?1400:650)})}
 $('play').onclick=()=>{if(S.play){stop();clear();return}S.play=true;label();next(shown(),0)};label();
