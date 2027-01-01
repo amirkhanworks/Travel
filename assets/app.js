@@ -1,7 +1,7 @@
 'use strict';
 const $=i=>document.getElementById(i),D=window.TRAVEL,G=window.WORLD;
 const CC={GB:'United Kingdom',IN:'India',ES:'Spain',PT:'Portugal',BG:'Bulgaria',HR:'Croatia',IT:'Italy',CH:'Switzerland',FR:'France',MY:'Malaysia'};
-const MD={flight:['Flight','var(--flight)',[]],train:['Train','var(--train)',[]],coach:['Coach','var(--coach)',[7,4]],car:['Car','var(--car)',[1,5]],unknown:['Not known','var(--unknown)',[2,4]]};
+const MD={flight:['Flight','var(--flight)',[]],train:['Train','var(--train)',[]],coach:['Coach','var(--coach)',[7,4]],car:['Car','var(--car)',[1,5]],road:['Car and bus','var(--unknown)',[2,4]],unknown:['Not known','var(--unknown)',[2,4]]};
 const MN='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '),nf=new Intl.NumberFormat('en-GB'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const C={};D.cities.forEach(c=>C[c.n]=c);
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,S={y:0,t:-1,play:false};
@@ -11,14 +11,14 @@ const abroad=D.cities.filter(c=>c.k===1&&c.c!=='IN').length,countries=new Set(D.
 $('stats').innerHTML=[['Cities abroad',abroad],['Countries, with India',countries],['Trips',D.trips_n],['Flights',D.flights],['Kilometres, 2024–2026',nf.format(Math.round(D.km/1000)*1000)]].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('');
 const when=t=>{const m=[...new Set(t.m)];return m.length===1?MN[m[0]-1]:MN[m[0]-1]+'–'+MN[m[m.length-1]-1]};
 const MF='January February March April May June July August September October November December'.split(' ');
-const by=t=>{const l=[...new Set(t.l.map(l=>l[2]))].filter(m=>m!=='unknown').map(m=>MD[m][0].toLowerCase());return l.length>1?l.slice(0,-1).join(', ')+' and '+l[l.length-1]:l[0]||''};
+const by=t=>{const l=[...new Set(t.l.map(l=>l[2]))].filter(m=>m!=='unknown').flatMap(m=>m==='road'?['car','bus']:[MD[m][0].toLowerCase()]);return l.length>1?l.slice(0,-1).join(', ')+' and '+l[l.length-1]:l[0]||''};
 const meta=t=>{const a=t.k>1?t.k+' visits':t.n>0?t.n+(t.n>1?' nights':' night'):t.n===0?'Day trip':'',b=by(t);return a?b?a+', by '+b:a:b?'By '+b:''};
 const shown=()=>D.trips.map((t,i)=>i).filter(i=>!S.y||D.trips[i].y===S.y);
 function board(){let y=0,o='';for(const i of shown().reverse()){const t=D.trips[i];if(t.y!==y){y=t.y;o+=`<h3 class="yr">${y}</h3>`}
  o+=`<button class="trip" data-i="${i}" aria-pressed="false"><span class="w">${when(t)}</span><strong>${esc(t.t)}</strong><span class="d">${t.km?nf.format(t.km)+' km':''}</span><small>${meta(t)}</small></button>`}
  $('board').innerHTML=o;mark()}
 function mark(){document.querySelectorAll('.trip').forEach(b=>{const on=+b.dataset.i===S.t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
-function years(){$('years').replaceChildren(...[0,2026,2025,2024,2023,2022].map(y=>chip(y||'All years',S.y===y,()=>{stop();S.y=y;S.t=-1;years();board();home()})))}
+function years(){$('years').replaceChildren(...[0,2026,2025,2024,2023,2022,2021].map(y=>chip(y||'All years',S.y===y,()=>{stop();S.y=y;S.t=-1;years();board();home()})))}
 function chip(t,p,f){const b=document.createElement('button');b.className='chip';b.textContent=t;if(p!=null)b.setAttribute('aria-pressed',p);b.onclick=f;return b}
 $('board').onclick=e=>{const b=e.target.closest('.trip');if(!b)return;stop();+b.dataset.i===S.t?clear():pick(+b.dataset.i)};
 const key=(m,w)=>`<svg viewBox="0 0 26 10" aria-hidden="true"><path d="${m==='flight'?'M1 9Q13-3 25 9':'M1 5H25'}" fill="none" style="stroke:${MD[m][1]}" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="${MD[m][2].join(' ')}"/></svg>${MD[m][0]}`;
@@ -45,7 +45,7 @@ const sx=x=>(x-V.x)*V.s+W/2,sy=y=>(y-V.y)*V.s+H/2,draw=()=>{if(!raf)raf=requestA
 function size(){const r=$('map').getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr}
 /* theme: follows the device until the visitor picks one */
 let K={};const dk=matchMedia('(prefers-color-scheme:dark)'),root=document.documentElement;
-function ink(){const s=getComputedStyle(root);'sea land edge halo ink dot dot2 dotoff pick flight train coach car unknown'.split(' ').forEach(k=>K[k]=s.getPropertyValue('--'+k).trim());K.dark=(root.dataset.theme||(dk.matches?'dark':'light'))==='dark';document.querySelector('meta[name=theme-color]').content=s.getPropertyValue('--bg').trim();
+function ink(){const s=getComputedStyle(root);'sea land edge halo ink dot dot2 dotoff pick flight train coach car unknown'.split(' ').forEach(k=>K[k]=s.getPropertyValue('--'+k).trim());K.road=K.unknown;K.dark=(root.dataset.theme||(dk.matches?'dark':'light'))==='dark';document.querySelector('meta[name=theme-color]').content=s.getPropertyValue('--bg').trim();
  $('theme').replaceChildren(...['Light','Dark'].map(n=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',(n==='Dark')===K.dark);b.onclick=()=>{root.dataset.theme=n.toLowerCase();try{localStorage.setItem('travel-theme',n.toLowerCase())}catch(e){}ink();draw();$('theme').children[n==='Dark'?1:0].focus({preventScroll:true})};return b}))}
 dk.addEventListener('change',()=>{ink();draw()});
 let prog=1; /* how much of the picked trip is drawn */
@@ -65,7 +65,7 @@ function paint(){const T=()=>cx.setTransform(V.s*dpr,0,0,V.s*dpr,(W/2-V.x*V.s)*d
 function view(p,pad){let b=[9,9,-9,-9];p.forEach(q=>{b=[Math.min(b[0],q[0]),Math.min(b[1],q[1]),Math.max(b[2],q[0]),Math.max(b[3],q[1])]});const t=Math.max(56,$('capt').parentNode.offsetHeight+26),w=Math.max(b[2]-b[0],.0009),h=Math.max(b[3]-b[1],.0009),s=Math.min((W-2*pad)/w,(H-t-pad)/h,70000);return{s,x:(b[0]+b[2])/2,y:(b[1]+b[3])/2-(t-pad)/2/s}}
 function ease(to,ms=850,f){cancelAnimationFrame(an);if(calm||document.hidden){V=to;prog=1;paint();f&&f();return}const a={...V},t0=performance.now(),k=()=>{const u=Math.min(1,(performance.now()-t0)/ms),e=u<.5?4*u**3:1-(-2*u+2)**3/2;V={x:a.x+(to.x-a.x)*e,y:a.y+(to.y-a.y)*e,s:a.s*(to.s/a.s)**e};paint();u<1?an=requestAnimationFrame(k):f&&f()};k()}
 const pts=i=>LG[i].flatMap(l=>[[l.a.X,l.a.Y],[l.b.X,l.b.Y],[(l.a.X+2*l.q[0]+l.b.X)/4,(l.a.Y+2*l.q[1]+l.b.Y)/4]]);
-function cap(){if(S.t<0){$('capt').textContent=S.y||'2022–2026';const n=shown().reduce((s,i)=>s+D.trips[i].k,0);$('caps').textContent=n+' trips';return}const t=D.trips[S.t];$('capt').textContent=t.t;$('caps').textContent=[when(t)+' '+t.y,meta(t)].filter(Boolean).join(', ').replace(', By ',', by ').replace(', Day',', day')}
+function cap(){if(S.t<0){$('capt').textContent=S.y||'2021–2026';const n=shown().reduce((s,i)=>s+D.trips[i].k,0);$('caps').textContent=n+' trips';return}const t=D.trips[S.t];$('capt').textContent=t.t;$('caps').textContent=[when(t)+' '+t.y,meta(t)].filter(Boolean).join(', ').replace(', By ',', by ').replace(', Day',', day')}
 function home(ms){cap();prog=1;ease(view(shown().flatMap(pts),34),ms)}
 function clear(){S.t=-1;mark();home()}
 function pick(i,f){S.t=i;mark();cap();prog=calm?1:0;ease(view(pts(i),54),700,()=>{if(calm){paint();f&&f();return}const t0=performance.now(),ms=Math.min(1500,420*LG[i].length+250),k=()=>{if(S.t!==i)return;prog=Math.min(1,(performance.now()-t0)/ms);paint();prog<1?an=requestAnimationFrame(k):f&&f()};k()})}
@@ -74,7 +74,7 @@ let to=0;const label=()=>{$('play').textContent=S.play?'Stop':'Play every trip'}
 function stop(){S.play=false;clearTimeout(to);label()}
 function next(l,j){if(!S.play)return;if(j>=l.length){stop();clear();return}pick(l[j],()=>{to=setTimeout(()=>next(l,j+1),calm?1400:650)})}
 $('play').onclick=()=>{if(S.play){stop();clear();return}S.play=true;label();next(shown(),0)};label();
-const AR=[['All',null],['UK',[50,-7,56.6,2]],['Europe',[35.5,-10.5,55,29.5]],['India',[8.5,70.5,24.5,80.5]]];
+const AR=[['All',null],['UK',[50,-7,56.6,2]],['Europe',[35.5,-10.5,55,29.5]],['India',[8.5,70.5,33,80.5]]];
 $('views').replaceChildren(...AR.map(v=>chip(v[0],null,()=>{stop();S.t=-1;mark();cap();prog=1;v[1]?ease(view([[X(v[1][1]),Y(v[1][0])],[X(v[1][3]),Y(v[1][2])]],12)):home()})));
 /* pointer */
 const zoom=(k,x=W/2,y=H/2)=>{cancelAnimationFrame(an);prog=1;const s=Math.max(Math.min(W,H)*1.1,Math.min(160000,V.s*k)),wx=V.x+(x-W/2)/V.s,wy=V.y+(y-H/2)/V.s;V={s,x:wx-(x-W/2)/s,y:wy-(y-H/2)/s};draw()};$('zi').onclick=()=>{stop();zoom(1.8)};$('zo').onclick=()=>{stop();zoom(1/1.8)};
