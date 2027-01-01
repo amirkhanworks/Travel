@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Amir Khan's travels, 2022–2026</title>
+<meta name="description" content="31 cities abroad and 10 countries since 2022, on an interactive map.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#0e1419">
+<script>try{var t=localStorage.getItem("travel-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Amir Khan's travels, 2022–2026">
+<meta property="og:description" content="31 cities abroad and 10 countries since 2022, on an interactive map.">
+<meta property="og:url" content="https://amirkhanworks.github.io/Travel/">
+<meta property="og:image" content="https://amirkhanworks.github.io/Travel/assets/preview.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Map of Europe and India with travel routes drawn between cities">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="wrap top">
+  <div class="theme" id="theme" role="group" aria-label="Theme"></div>
+  <h1>Where I’ve been, 2022–2026</h1>
+  <p>I’m Amir Khan. These are my trips from London and Mumbai, pieced together from my phone’s location history, tickets and a little memory.</p>
+  <dl id="stats"></dl>
+</header>
+
+<main>
+  <section class="wrap split" aria-label="Map and trips">
+    <div class="mapcol">
+      <div class="map" id="map">
+        <canvas id="cv" role="img" aria-label="Map of trips between cities"></canvas>
+        <div class="cap" aria-live="polite"><b id="capt"></b><span id="caps"></span></div>
+        <div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button></div>
+        <div class="tip" id="tip" role="status"></div>
+        <div class="hint" id="hint"></div>
+      </div>
+      <div class="ctl">
+        <button id="play" class="play"></button>
+        <div class="views" id="views" role="group" aria-label="Map area"></div>
+        <ul class="leg" id="leg"></ul>
+      </div>
+    </div>
+    <div class="list">
+      <div class="years" id="years" role="group" aria-label="Filter by year"></div>
+      <div id="board"></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Three routes worth opening</h2>
+    <div class="picks" id="picks"></div>
+  </section>
+
+  <section class="wrap two">
+    <div>
+      <h2>Cities by country</h2>
+      <p class="sub" id="csub"></p>
+      <table id="countries"></table>
+    </div>
+    <div>
+      <h2>Distance each year</h2>
+      <p class="sub">Kilometres. 2022 and 2023 are Google’s yearly totals, which don’t split by transport.</p>
+      <div id="dist"></div>
+      <details><summary>Show as a table</summary><div class="scroll"><table id="dtable"></table></div></details>
+    </div>
+  </section>
+
+  <section class="wrap how">
+    <h2>How I made this</h2>
+    <ul>
+      <li>From January 2024, distances come from Google Maps Timeline on my phone, topped up with tickets for the gaps. Before that, trips come from bookings, Google’s summary emails and memory.</li>
+      <li>Distances are rounded. Flights and gaps are straight lines, and Google guesses the type of transport, so treat the split as approximate.</li>
+      <li>“Cities” means places I stopped in, not places I passed through. Eastbourne is the one town on that list. Smaller stops are on the map but not in the count.</li>
+      <li>The map shows city centres and months only. Exact dates and places are left out on purpose.</li>
+    </ul>
+    <p class="sub">Map outlines from Natural Earth. Typeface: Overpass. No trackers and no outside requests.</p>
+  </section>
+</main>
+<script src="assets/world.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
